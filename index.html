@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f9f5ea"><title>Jirah · Cross-examine the narrator</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f2d;--dark:#102f2c;--red:#a23c21;--gold:#efac47;--paper:#faf7ef;--line:#d7d5c8;--mute:#52635d;--serif:Georgia,'Noto Serif Devanagari',serif;--ui:'Trebuchet MS',Arial,'Noto Sans Devanagari',sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--ui);min-height:100vh}
+button,select,input,textarea{font:inherit;color:inherit}button,a{touch-action:manipulation}
+button,.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;background:transparent;border:1px solid transparent;border-radius:8px;padding:10px 15px;font-weight:600;font-size:14px;text-decoration:none;transition:background .2s,transform .2s}
+button:disabled{opacity:.48;cursor:default}button:hover:enabled,.btn:hover{background:#e9e6da}button:active:enabled{transform:translateY(1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d47d22;outline-offset:3px}
+nav,main,footer{width:min(1120px,92%);margin:auto}
+nav,.row,.spread,footer,.brand,.group{display:flex;align-items:center;gap:12px}
+nav,.spread,footer{justify-content:space-between}
+nav{min-height:86px;border-bottom:1px solid var(--line)}
+.brand{font:700 35px var(--serif);letter-spacing:-2px;gap:8px;padding:0}
+.brand em{font:500 18px var(--serif);letter-spacing:0;color:var(--red);border-left:1px solid var(--line);padding-left:13px;margin-left:4px}
+.group{gap:4px}.row,.spread,footer{flex-wrap:wrap}
+.active{background:#e7ebdf}.outline{border-color:#bdc5b9}.minor{padding:7px 9px;font-size:13px}
+.pill{border:1px solid var(--line);border-radius:22px;font-size:12px;padding:7px 12px}.pill:before{content:'';background:#ab7243;width:7px;height:7px;border-radius:10px}.pill.live:before{background:#368158}
+.primary{background:var(--ink);color:white;padding:14px 21px;font-size:15px}
+.primary:hover:enabled{background:#24554d}
+.gold{background:#ffc56a;color:#182b26;padding:15px 20px;width:100%;font-size:16px}
+.gold:hover:enabled{background:#ffda94}
+svg{flex-shrink:0;vertical-align:middle}.num{font:600 12px var(--ui);padding:3px 7px;background:var(--ink);color:#fff;border-radius:16px}
+main{padding:40px 0 32px;min-height:calc(100vh - 158px)}
+h1,h2,h3,p{margin:0}h1,h2,h3,.prose{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(54px,6vw,84px);letter-spacing:-.058em;line-height:1.08;margin:15px 0 10px}
+h2{font-size:clamp(34px,3.6vw,51px);line-height:1.15;letter-spacing:-.045em}
+h3{font-size:26px;line-height:1.22;letter-spacing:-.025em}
+.eyebrow{font:700 11px/1.6 var(--ui);text-transform:uppercase;letter-spacing:1.9px;color:var(--red)}
+.sub,small,footer{color:var(--mute);font:14px/1.55 var(--ui)}
+small{font-size:13px}a{color:inherit;text-underline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(305px,1fr);gap:clamp(32px,6vw,90px);align-items:start}
+.reader{padding:12px 0 0 8px}
+.prose{font-size:clamp(20px,1.68vw,24px);line-height:1.59;letter-spacing:-.012em;overflow-wrap:anywhere}
+.prose p{margin:0 0 15px}
+.prose p:last-child{margin:0}
+.rule{margin:23px 0;border-top:1px solid var(--line)}
+.prose[lang=hi],:lang(hi){letter-spacing:0;line-height:1.65}
+.drop:first-letter{float:left;font:65px/.8 var(--serif);padding:8px 9px 0 0;color:var(--red)}
+.side{position:relative;background:var(--ink);border-radius:14px;color:#f9f5ea;box-shadow:0 9px 0 -4px #e4dbcc,0 15px 0 -8px #d6cbb5;overflow:hidden}
+.cover{display:block;width:100%;height:auto}
+.guts{padding:24px 29px 28px}.side h3{font-size:31px;line-height:1.15;margin-bottom:10px}
+.side .sub{color:#d3ded2;margin-bottom:22px;font-size:15px}
+.side .eyebrow{color:#ffca7f;margin-bottom:10px}
+.source{margin:22px 0 14px;display:block;font-size:12px}
+.bookmark{margin-top:21px;padding-top:15px;border-top:1px solid var(--line)}
+.stops{display:flex;align-items:stretch;gap:8px;margin-top:10px}
+.stops button{flex:1;border-radius:3px;height:12px;background:#dddcd2;padding:0}.stops button.on{background:#b44727}
+.stops button:hover:enabled{background:var(--gold)}
+.stops button:before{content:'';height:26px}
+footer{padding:17px 0 24px;border-top:1px solid var(--line);font-size:12px}
+.panel{background:#fffdf7;border:1px solid var(--line);padding:clamp(20px,4vw,40px);border-radius:16px;box-shadow:0 4px 0 #ece6d9}
+.constrain{max-width:810px;margin:auto}
+.label{font-size:14px;display:block;font-weight:bold;margin-bottom:8px}
+input:not([type=checkbox]),textarea,select{font:16px/1.45 var(--ui);border:1px solid #c9cabf;background:#fffefa;border-radius:8px;padding:12px;width:100%;margin-bottom:12px}textarea{resize:vertical}
+.claim{margin:24px 0;font:400 clamp(30px,3.35vw,45px)/1.2 var(--serif);letter-spacing:-.03em;overflow-wrap:anywhere}
+.decisions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:14px 0 22px}
+.decisions button{text-align:left;border:1px solid #bac3b7;min-height:60px}
+.decisions button.chosen{background:var(--dark);color:white}
+.extra{font-size:14px;color:var(--red);font-weight:bold}
+.note{background:#f4ebd5;padding:13px 16px;margin:12px 0;border-left:3px solid var(--gold);font-size:15px}
+.quote{font:20px/1.55 var(--serif);border-left:3px solid var(--red);padding-left:17px;margin:14px 0;overflow-wrap:anywhere}
+mark{color:var(--ink);background:#ffdf90;padding:2px 0}
+.justify{margin-top:18px}.spacer{height:14px}
+.deck{display:grid;gap:14px;margin:22px 0}.deck .panel{padding:24px}
+details{margin:16px 0}summary{cursor:pointer;font-weight:bold;font-size:14px}
+dialog{color:var(--ink);background:var(--paper);border:none;width:min(92%,610px);max-height:90vh;overflow:auto;padding:28px;border-radius:15px;box-shadow:0 25px 90px #112a2854}
+dialog::backdrop{background:#0f302e88;backdrop-filter:blur(3px)}
+dialog h3{font-size:24px}dialog .spread:first-child{margin-bottom:20px}dialog p{margin:12px 0}
+.option{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;border-bottom:1px solid var(--line);border-radius:0;padding:12px 4px}
+.option b{font:22px var(--serif)}.danger{color:#a33d28}.good{color:#226345}.line{background:var(--line);height:4px;margin:18px 0 26px;border-radius:4px;overflow:hidden}.line i{display:block;background:var(--red);height:100%}
+#status{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173a35;color:white;max-width:92%;width:max-content;padding:12px 22px;box-shadow:0 4px 20px #0002;border-radius:10px;z-index:5;font-size:14px}
+#status:empty{display:none}.record{background:#af4026;color:white}.record:hover:enabled{background:#8c311b}
+.check{display:flex;gap:8px;align-items:center;font-size:14px}input[type=checkbox]{accent-color:var(--red);width:17px;height:17px}
+.cardface{padding:27px 0 18px;overflow-wrap:anywhere}
+.opening{animation:enter .3s ease-out}
+@keyframes enter{from{transform:translateY(6px);opacity:.5}to{transform:none;opacity:1}}
+@media(max-width:820px){nav{min-height:70px}main{padding-top:22px}.layout{grid-template-columns:1fr;gap:25px}.reader{padding:0}.side{display:grid;grid-template-columns:40% 60%;align-items:center}.cover{height:100%;object-fit:cover}.guts{padding:20px}.side h3{font-size:25px}.brand{font-size:30px}.brand em{display:none}.group button{font-size:13px;padding:8px}.prose{font-size:20px}.group{gap:2px}nav{gap:6px}.rule{margin:18px 0}.source{margin-top:14px}}
+@media(max-width:570px){nav{flex-wrap:wrap;padding:10px 0}.group{order:3;justify-content:space-between;width:100%}.brand{font-size:28px}.brand em{display:block}.guts{padding:18px}.side{display:block}.side .cover{height:140px;object-fit:cover}.side .sub{margin-bottom:12px}.side h3{font-size:24px}.decisions{grid-template-columns:1fr;gap:6px}.decisions button{min-height:42px;justify-content:flex-start}.claim{font-size:29px}.row,.spread{gap:7px}footer{gap:4px}.primary{padding:12px 16px}.panel{padding:18px}.reader h1{margin-top:9px}.prose{font-size:19px}.minor{padding:6px}.eyebrow{letter-spacing:1.3px}button{font-size:13px}dialog{padding:18px}h2{font-size:33px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><nav id="nav" aria-label="Main"></nav><main id="main" tabindex="-1"></main><footer><span>Jirah &nbsp; / &nbsp; Read More Books</span><span id="privacy"></span><button class="minor" data-do="about">How it works</button></footer>
+<dialog id="modal"></dialog><div role="status" id="status"></div>
+<noscript>Enable JavaScript to try this interactive reader.</noscript>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+function icon(name,size=19){
+const shapes={
+ book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
+ stack:'M3 6h14v15H3zM7 3h14v14',plus:'M12 4v16M4 12h16',arrow:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4l6-6m-6 6 6 6',
+ mark:'M6 3h12v18l-6-4-6 4z',close:'M5 5l14 14M5 19 19 5',sound:'M3 10h4l5-5v14l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',
+ mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4',yes:'M4 12l5 5L20 6',no:'M6 6l12 12M6 18 18 6',unknown:'M7 8a5 5 0 1 1 8 4q-3 1-3 4m0 4v.2',down:'M5 9l7 7 7-7',eye:'M2 12Q12-2 22 12Q12 26 2 12M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0'}
+return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="'+shapes[name]+'"/></svg>'}
+const btn=(a,label,cls='',extra='')=>'<button type="button" class="'+cls+'" data-do="'+a+'" '+extra+'>'+label+'</button>'
+function art(water){
+ const dark='#153d36',ochre='#eb9940'
+ let seed=87
+ function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ let trees='',grain='',birds=''
+ for(let i=0;i<125;i++){
+ const x=rand()*460,y=rand()*45+156
+ trees+='<circle cx="'+x+'" cy="'+y+'" r="'+(3+rand()*9)+'" fill="'+(i%3?'#506650':'#536045')+'"/>'
+ }
+ for(let i=0;i<1000;i++)grain+='<path stroke="'+(i%2?'#fff':'#65281d')+'" opacity=".14" d="M'+(rand()*460|0)+' '+(rand()*275|0)+'h'+(rand()*5|0)+'"/>'
+ for(let i=0;i<6;i++)birds+='<path d="M'+(195+rand()*120)+' '+(23+rand()*45)+'q4-2 8 3q1-5 6-6" stroke="#193730" stroke-width="1.6" fill="none"/>'
+ const tower=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-6 106V20h12v86M-9 20h18l-3-3v-6Q8 6 0 0Q-8 6-6 11v6z"/><path stroke="#304b3d" d="M0 0v-8"/><path stroke="#f5bc68" d="M-4 12v4m4-4v4m4-4v4M-5 33H5"/></g>'
+ return '<svg class="cover" role="img" aria-label="Illustrated landscape at sunset" viewBox="0 0 460 275" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ef963f"/><stop offset="1" stop-color="#ffe6a5"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h460v275H0z"/><circle cx="167" cy="90" r="59" fill="#ffedb0"/><path fill="#fff1bb" opacity=".64" d="M0 68Q38 58 55 66L131 70H0M274 94l50-5 12-4 46 5L460 91v4z"/>'+birds+'<path fill="#ba542d" d="M0 162L68 121 97 117 149 142 217 127 277 133 350 105 460 130V240H0Z"/><g fill="#994125"><path d="M0 181l23-30 39 1v-11h19v20h40v-12h31v-7h16v10h86v-20h44v-8h32v30h60v-21h70v90H0z"/></g>'+trees+(water?'<g fill="#203f36"><path d="M245 187h80l-14 10h-56zm34-66 33 58h-33zm-3 15-25 43h25z"/></g>':'<g fill="#23483d">'+tower(78,78,.94)+tower(244,78,.94)+tower(108,110,.6)+tower(214,110,.6)+'<path d="M90 200V138H232V200M126 133Q113 110 142 95L161 82 180 95Q207 110 196 133Z"/><path stroke="#244638" stroke-width="2" d="M161 83V70"/><path stroke="#f1b052" stroke-width="3" d="M119 135h84"/><path fill="#e6933f" d="M147 185v-18q0-8 14-16 14 8 14 16v18M110 185v-18q0-7 8-11 8 4 8 11v18M196 185v-18q0-7 8-11 8 4 8 11v18"/></g>')+'<path fill="'+dark+'" d="M0 179Q135 173 202 188Q320 169 460 163V276H0z"/><path fill="'+ochre+'" d="M162 180Q192 185 225 196T329 219Q345 228 268 238L185 277H40Q98 247 211 230T202 206Q167 201 162 180"/><path fill="#162f2a" d="M437 17Q370 101 423 201H365Q394 157 372 86L311 48 376 70 391 0H460V200L417 177Q391 114 437 17"/>'+Array.from({length:64},(_,i)=>'<circle cx="'+(300+rand()*185)+'" cy="'+(rand()*50+(i%5===0?44:0))+'" r="'+(8+rand()*24)+'" fill="'+(i%3?'#17392f':'#254e3b')+'"/>').join('')+'<path fill="#132f2b" d="M0 209Q40 182 83 224Q105 213 133 229L0 272M271 259Q342 212 374 226Q424 185 460 205V276H236Z"/>'+ (water?'':'<g fill="#142f2d"><path d="M194 212q2-7 12-7l5 27h-18zM195 231h5l-3 11h-3zm9-1h5l-1 13h-3z"/><circle cx="200" cy="201" r="6"/><path d="M193 211l-7 12m19-14 11 9" stroke="#142f2d" stroke-width="3"/><path fill="#ffe0a0" d="M193 199q6-9 14-1z"/></g>')+grain+'</svg>'
+}
+const examples=[
+{id:'eid',title:'Eidgah',by:'Premchand',source:'A short retelling · Antara, p. 14',pages:[
+{lines:['At the Eid fair, the other children hurried past the ironmonger’s stall. Hamid stopped. He had three paise in his pocket.','He pictured his grandmother lifting rotis off the hot griddle. Her fingers often burned. A pair of tongs could spare her that pain.','Hamid asked the seller how much the tongs cost. The man wanted six paise. When Hamid pressed him for a fair price, he came down to five.','“Will you take three?” Hamid asked, walking away before the man could scold him. The seller called him back and handed him the tongs.'],
+hi:['ईद के मेले में बाकी बच्चे लोहे की दुकान से आगे निकल गए। हामिद रुक गया। उसकी जेब में तीन पैसे थे।','उसे दादी की याद आई। तवे से रोटियाँ उतारते हुए उनकी उँगलियाँ जल जाती थीं। चिमटा होता तो उन्हें यह तकलीफ़ न होती।','हामिद ने चिमटे का दाम पूछा। दुकानदार बोला, “छह पैसे लगेंगे।” हामिद के फिर पूछने पर दुकानदार ने पाँच पैसे माँगे।','हामिद ने पूछा, “तीन पैसे लोगे?” डाँट के डर से वह आगे बढ़ गया। दुकानदार ने उसे बुलाकर चिमटा दे दिया।'],
+qs:[
+['no',2,3,'The seller’s first price for the tongs was three paise.','The seller asked for six, then five. Three was Hamid’s offer.','Who offered three paise, and what was the first price?','दुकानदार ने पहले तीन पैसे माँगे थे।','दुकानदार ने पहले छह और फिर पाँच पैसे माँगे। तीन पैसे हामिद ने कहे।','तीन पैसे किसने कहे और पहला दाम क्या था?'],
+['unknown',2,3,'The seller made a profit of one paisa.','We know the sale price. We never learn what the tongs cost the seller.','Why can’t we calculate the seller’s profit?','दुकानदार को एक पैसे का मुनाफ़ा हुआ।','बिक्री का दाम पता है। दुकानदार को चिमटा कितने में पड़ा, यह नहीं बताया गया।','दुकानदार के मुनाफ़े का हिसाब क्यों नहीं लगा सकते?'],
+['yes',1,1,'Hamid thought about his grandmother before he bargained.','He imagined her burned fingers before asking the price.','What made the tongs valuable to Hamid?','मोलभाव से पहले हामिद को दादी की याद आई।','दाम पूछने से पहले उसने दादी की जलती उँगलियों के बारे में सोचा।','हामिद को चिमटा क्यों काम का लगा?']]},
+{lines:['Hamid carried the tongs on his shoulder like a rifle. He was ready for his friends to laugh.','Mohsin asked what he could possibly do with them. Hamid put his tongs on the ground and challenged Mohsin to do the same with his clay water carrier.','The tongs could survive a fall. Could a toy made of clay?'],
+hi:['हामिद ने चिमटा बंदूक की तरह कंधे पर रखा। वह दोस्तों की हँसी के लिए तैयार था।','मोहसिन ने पूछा कि वह चिमटे का क्या करेगा। हामिद ने चिमटा ज़मीन पर रखा और मोहसिन से कहा कि वह भी अपने मिट्टी के भिश्ती को ऐसे ही गिराकर देखे।','चिमटा तो गिरकर भी बच जाता। क्या मिट्टी का खिलौना भी बचता?'],
+qs:[['no',0,1,'Hamid hid the tongs from his friends.','He carried them openly and even challenged Mohsin.','How did Hamid carry the tongs?','हामिद ने दोस्तों से चिमटा छुपा लिया।','उसने उसे कंधे पर रखा और मोहसिन को चुनौती दी।','हामिद ने चिमटा कैसे उठाया?'],['unknown',1,2,'Mohsin broke his toy in the challenge.','We hear a challenge, but this passage never shows the toy falling.','What remains uncertain after the challenge?','मोहसिन ने खिलौना तोड़ दिया।','चुनौती मिली, पर खिलौना गिरने की बात नहीं लिखी है।','चुनौती के बाद क्या पता नहीं चलता?']]}]},
+{id:'river',title:'The Last Ferry',by:'Jirah originals',source:'An original miniature',pages:[
+{lines:['At dusk the ferryman tied his boat to the neem tree. On the far bank a lamp blinked twice.','“Someone has missed the crossing,” Leela said. Her father handed her the oars but kept the rope tied.','A third flash lit the water. This time Leela saw it clearly. A little boy was swinging a mirror in the last of the sunlight.'],
+hi:['शाम को नाविक ने नीम से नाव बाँध दी। उस पार दो बार एक रोशनी चमकी।','“किसी की नाव छूट गई,” लीला ने कहा। पिता ने चप्पू उसे थमा दिए पर रस्सी बँधी रही।','तीसरी चमक में लीला ने साफ़ देखा। डूबते सूरज की रोशनी में एक बच्चा शीशा हिला रहा था।'],
+qs:[['unknown',1,2,'The boy wanted a ride across the river.','Leela interpreted the light as a signal, but the boy’s intention is never stated.','What is left unsaid about the boy?','बच्चा नदी पार करना चाहता था।','लीला ने ऐसा सोचा, पर बच्चे की मंशा हमें नहीं बताई गई।','बच्चे के बारे में क्या नहीं बताया गया?'],['no',1,1,'The ferryman untied the boat before handing over the oars.','He handed over the oars while the rope remained tied.','What was still tied when Leela got the oars?','नाविक ने चप्पू देने से पहले रस्सी खोल दी।','चप्पू देते समय रस्सी बँधी रही।','लीला को चप्पू मिले तो रस्सी का क्या हुआ?'],['yes',2,2,'The third flash helped Leela see a mirror.','She saw a boy moving a mirror in the sunlight.','What made the third flash?','तीसरी चमक में लीला को शीशा दिखा।','बच्चा धूप में शीशा हिला रहा था।','तीसरी चमक किससे आई?']]}]}
+]
+function quoteRound(lines,i){
+ const row=i%lines.length,line=lines[row]
+ const words=Array.from(line.matchAll(/[\p{L}\p{M}\p{N}]+/gu)).filter(x=>x[0].length>=3)
+ const word=words.sort((a,b)=>b[0].length-a[0].length)[0]
+ const other=lines.find(l=>!l.includes(word?.[0])&&l.match(/[\p{L}\p{M}]{4,}/u))?.match(/[\p{L}\p{M}]{4,}/u)?.[0]
+ const swap=!!(word&&other&&other!==word[0]&&i%2===0)
+ const snippet=word?line.slice(Math.max(0,word.index-62),word.index+word[0].length+83):line.slice(0,150)
+ const changed=swap?snippet.replace(word[0],other):snippet
+ return {claim:'Line '+(row+1)+' contains these exact words in this order. “'+changed+'”',v:line.includes(changed)?'yes':'no',why:line.includes(changed)?'This wording appears in the line.':'Compare the wording. The text says “'+word[0]+'”.',front:word?'Supply the missing word. '+snippet.replace(word[0],'_____'):'What does line '+(row+1)+' say?',back:line,spans:[{row,quote:snippet}]}
+}
+function splitText(raw){
+ const parts=raw.trim().split(/\n+|(?<=[.!?।])\s+/u).flatMap(x=>x.trim().match(/[\s\S]{1,400}(?![\uDC00-\uDFFF])/gu)||[]).map(x=>x.trim()).filter(Boolean)
+ const pages=[];for(let i=0;i<parts.length;i+=4)pages.push({lines:parts.slice(i,i+4)})
+ return pages
+}
+function csv(rows){return '\ufeff'+rows.map(r=>r.map(x=>{const v=String(x);return '"'+(/^[\s]*[+\-=@\t\r]/.test(v)?"'":'')+v.replaceAll('"','""')+'"'}).join(',')).join('\r\n')}
+function after(d){const now=new Date();now.setDate(now.getDate()+d);return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-')}
+function load(){try{return JSON.parse(localStorage.getItem('jirah.v1')||'null')}catch{return null}}
+const db=load()||{id:'eid',hi:false,bookmarks:{},custom:[],cards:[],seen:[],goal:2}
+let mode='read',ready=false,live=false,round=null,choice='',step=0,essay='',feedback='',busy=false,recording=null,media=null,audio=null,review=null,flipped=false,turnId=0,timer,warning='',forgot=false
+const books=()=>[...examples,...db.custom],book=()=>books().find(b=>b.id===db.id)||examples[0]
+const pageNo=()=>Math.max(0,Math.min(db.bookmarks[book().id]||0,book().pages.length-1))
+const page=()=>book().pages[pageNo()],hi=()=>db.hi&&!!page().hi
+const lines=()=>hi()?page().hi:page().lines
+const translate=(en,h)=>hi()?h:en
+const verdicts=()=>hi()?{yes:'सही',no:'आपत्ति',unknown:'पाठ में नहीं'}:{yes:'Support',no:'Object',unknown:'Not stated'}
+const resultWord=()=>hi()?{yes:'पुष्टि हुई',no:'दावा गलत है',unknown:'तय नहीं कर सकते'}:{yes:'Supported',no:'Contradicted',unknown:'Not stated'}
+const key=()=>[book().id,pageNo(),hi()?'hi':'en'].join('.')
+function toast(s){clearTimeout(timer);$('status').textContent=s;timer=setTimeout(()=>$('status').textContent='',4500)}
+function save(){try{localStorage.setItem('jirah.v1',JSON.stringify(db))}catch{warning='Storage is unavailable. Keep this tab open and export your cards.';toast(warning)}}
+function today(){return db.seen.filter(i=>i.day===after(0)).length}
+const due=()=>db.cards.filter(c=>c.due<=after(0))
+function frame(){
+ $('nav').innerHTML=btn('read','<svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true"><path fill="#a23c21" d="M1 5l14 5v23L1 28zm32 0-15 5v23l15-5z"/><path fill="#e89e35" d="M16 1l5 4-5 4-5-4Z"/><path stroke="#fff5da" d="M5 12l6 2m-6 3 6 2m12-5 6-2m-6 7 6-2"/></svg>Jirah<em lang="hi">जिरह</em>','brand')+
+ '<div class="group">'+btn('shelf',icon('book')+' Bookshelf',mode==='read'?'active':'')+btn('deck',icon('stack')+' Cards <span class="num">'+db.cards.length+'</span>',mode==='deck'?'active':'')+btn('import',icon('plus')+' Add text')+'</div>'+btn('settings',live?'Sarvam live':'Practice mode','pill '+(live?'live':'')); 
+ $('privacy').textContent=warning|| (live?'Sarvam enabled for this session':'Your reading stays on this device')
+}
+function readView(){
+ const b=book(),n=pageNo(),lang=hi()?'hi':b.id.startsWith('u')?'auto':'en'
+ const source=b.id==='eid'?'<a href="https://www.ncert.nic.in/textbook/pdf/khat101.pdf#page=4" rel="noreferrer" target="_blank">NCERT · Antara, p. 14 ↗</a> · Adapted passage':esc(b.source)
+ return '<section class="layout opening"><article class="reader"><div class="spread"><span class="eyebrow">'+(b.id==='eid'?'01 &nbsp; / &nbsp; Indian classics':b.id==='river'?'02 &nbsp; / &nbsp; Short fiction':'Your bookshelf')+'</span><div class="row">'+(page().hi?btn('lang',hi()?'English':'हिन्दी','outline minor'):'')+(live?btn('listen',icon('sound')+' Listen','outline minor'):'')+'</div></div>'+
+ '<h1>'+esc(hi()?(b.id==='eid'?'ईदगाह':'आख़िरी नाव'):b.title)+'</h1><div class="spread"><span class="sub">'+esc(b.by)+' &nbsp; · &nbsp; '+Math.max(1,Math.ceil(lines().join(' ').split(/\s+/).length/170))+' min read</span><small>'+icon('mark',15)+' &nbsp;'+(n+1)+' / '+b.pages.length+'</small></div><div class="rule"></div>'+
+ '<div class="prose" lang="'+lang+'">'+lines().map((l,i)=>'<p class="'+(!i&&lang==='en'?'drop':'')+'">'+esc(l)+'</p>').join('')+'</div>'+
+ '<small class="source">'+source+'</small><div class="spread">'+btn('prev',icon('back')+' Previous','minor',n===0?'disabled':'')+btn(n+1<b.pages.length?'next':'shelf',n+1<b.pages.length?'Next page '+icon('arrow'):'Other books '+icon('arrow'),'minor')+'</div></article>'+
+ '<aside><div class="side">'+art(b.id!=='eid')+'<div class="guts"><div class="eyebrow">'+(live?'Live · Sarvam 105B':page().qs?'Guided round · '+page().qs.length+' claims':'Local round · exact wording')+'</div><h3>'+translate('Trust the narrator?','कथावाचक पर भरोसा है?')+'</h3><p class="sub">'+translate('Close the page. Catch a slip, defend a detail or spot what the story leaves unsaid.','पन्ना बंद करें। दावा जाँचें। क्या कहानी से इसका जवाब मिलता है?')+'</p>'+btn('start',translate('Cross-examine','जिरह करें')+' '+icon('arrow'),'gold')+'</div></div>'+
+ '<div class="bookmark"><div class="spread"><span class="sub">'+icon('mark',16)+' &nbsp; Daily reading goal</span>'+btn('goal',today()+' / '+db.goal+' pages '+icon('down',15),'minor')+'</div><div class="stops">'+Array.from({length:db.goal},(_,i)=>'<button data-do="goal" aria-label="Change reading goal" class="'+(i<today()?'on':'')+'"></button>').join('')+'</div><small>'+ (today()>=db.goal?'Goal reached. Your bookmark is saved.':'Finish a page or start a round to count it.')+'</small></div></aside></section>'
+}
+function showModal(title,content){
+ $('modal').innerHTML='<div class="spread"><h3>'+title+'</h3>'+btn('close',icon('close'),'minor','aria-label="Close"')+'</div>'+content
+ if(!$('modal').open)$('modal').showModal()
+}
+function fullText(c){
+ const ll=c?c.lines:lines(),s=c?c.spans:round.spans
+ return ll.map((line,i)=>{let q=s.find(x=>x.row===i)?.quote;let off=q?line.indexOf(q):-1
+ return '<p class="'+(off>=0?'quote':'sub')+'">'+(off<0?esc(line):esc(line.slice(0,off))+'<mark>'+esc(q)+'</mark>'+esc(line.slice(off+q.length)))+'</p>'}).join('')
+}
+function quote(r){
+ return [...new Set(r.spans.map(s=>s.quote))].map(q=>'<div class="quote"><mark>'+esc(q)+'</mark></div>').join('')
+}
+function quizView(){
+ const done=mode==='result',tot=live?3:page().qs?.length||lines().length
+ return '<section class="constrain opening"><div class="spread">'+btn('read',icon('back')+' '+esc(book().title),'minor')+'<small>'+(live?'Sarvam 105B':page().qs?'Prepared example':'Local word check')+' &nbsp; / &nbsp; '+(step+1)+' of '+tot+'</small></div><div class="line"><i style="width:'+100*((step+(done?1:0))/tot)+'%"></i></div><div class="panel">'+
+ (done?resultView(tot):'<div class="spread"><div class="eyebrow">'+translate('A claim to test','इस दावे को जाँचें')+'</div>'+(live?btn('speak',icon('sound')+' Hear claim','outline minor'):'')+'</div><h2 class="claim">“'+esc(round.claim)+'”</h2>'+
+ '<div class="decisions">'+Object.entries(verdicts()).map(([v,l])=>btn('pick:'+v,icon(v)+l,v===choice?'chosen':'','aria-pressed="'+(choice===v)+'"')).join('')+'</div>'+
+ '<div class="spread"><label for="reason" class="label">'+translate('Your reasoning · optional','आपका कारण · वैकल्पिक')+'</label>'+(live?btn('mic',icon('mic')+' Voice answer','outline minor','id="mic"'):'')+'</div><textarea id="reason" maxlength="700" rows="2" placeholder="'+translate('What detail do you remember?','आपको क्या याद है?')+'">'+esc(essay)+'</textarea>'+
+ '<div class="spread"><label class="check"><input type="checkbox" id="guess" '+(forgot?'checked':'')+'> '+translate('I’m guessing','मेरा अनुमान है')+'</label>'+btn('verdict',translate('See the evidence','सबूत देखें')+' '+icon('arrow'),'primary','id="judge" '+(!choice?'disabled':''))+'</div>'+
+ '<p class="sub justify">'+(live?'Only your verdict is scored. Voice is transcribed by Saaras. Edit it before sending.':'Practice scores your choice. Your notes stay here. Turn on live mode for voice and coaching.')+'</p>')+'</div></section>'
+}
+function resultView(tot){
+ const hit=choice===round.v,saved=db.cards.some(c=>c.id===key()+':'+round.front)
+ return '<div class="spread"><span class="eyebrow">'+(hit?'You got it':'Look again')+' &nbsp; / &nbsp; '+esc(resultWord()[round.v])+'</span>'+btn('source',icon('book')+' Open passage','outline minor')+'</div><h3 class="justify">'+esc(round.why)+'</h3>'+quote(round)+'<p class="sub">Claim &nbsp; “'+esc(round.claim)+'” &nbsp; · &nbsp; You chose '+esc(verdicts()[choice])+'</p>'+
+ (essay?'<p class="note">Your reasoning &nbsp; '+esc(essay)+'</p>':'')+(feedback?'<p class="sub">Sarvam coach · '+esc(feedback)+'</p>':'')+
+ '<div class="rule"></div><div class="eyebrow">'+(saved?'Saved for review':'Recall prompt')+'</div><p class="prose">'+esc(round.front)+'</p><div class="spread justify">'+
+ (saved?btn('deck',icon('stack')+' View cards','outline'):btn('save',icon('plus')+' Save card','outline'))+btn(step+1<tot?'another':'finish',(step+1<tot?'Next claim':'Finish round')+' '+icon('arrow'),'primary')+'</div><div class="row justify">'+btn('appeal','Dispute this verdict','minor')+(live?btn('correct',icon('sound')+' Hear correction','minor'):'')+'</div>'
+}
+function deckView(){
+ return '<section class="constrain opening"><div class="spread"><div class="eyebrow">'+due().length+' due today</div>'+btn('export','Export CSV','outline minor',db.cards.length?'':'disabled')+'</div><h2 class="justify">Recall cards</h2><p class="sub justify">Mistakes and guesses land here. Review now, then come back after a night’s sleep.</p><div class="deck">'+
+ (!db.cards.length?'<div class="panel"><h3>Start with one page.</h3><p class="sub justify">Challenge the narrator to collect your first card.</p><div class="spacer"></div>'+btn('read','Open a book '+icon('arrow'),'primary')+'</div>':
+ db.cards.map((c,i)=>'<article class="panel"><div class="spread"><div class="eyebrow">'+esc(c.title)+' &nbsp; / &nbsp; p. '+c.num+'</div><small>'+(c.due<=after(0)?'Due now':'Next · '+c.due)+'</small></div><h3 class="cardface">'+esc(c.front)+'</h3>'+
+ (review===i&&flipped?'<p>'+esc(c.back)+'</p>'+quote(c)+'<div class="row">'+btn('again:'+i,'Again today','outline')+btn('knew:'+i,'I remembered '+icon('yes'),'primary')+'</div>':'')+
+ '<div class="spread justify">'+btn('flip:'+i,review===i&&flipped?'Hide answer':'Reveal answer',review===i&&flipped?'outline':'primary')+'<div class="row">'+btn('proof:'+i,'Source','minor')+btn('edit:'+i,'Edit','minor')+btn('delete:'+i,'Remove','minor danger')+'</div></div></article>').join(''))+'</div>'+btn('read',icon('back')+' Resume reading','outline')+'</section>'
+}
+function draw(scroll=true){
+ frame()
+ $('main').innerHTML=mode==='read'?readView():mode==='deck'?deckView():quizView()
+ if(scroll){window.scrollTo(0,0);$('main').focus({preventScroll:true})}
+}
+function stop(){
+ turnId++;busy=false
+ if(recording){recording.onstop=null;recording.stream.getTracks().forEach(t=>t.stop());recording=null}
+ if(audio){audio.pause();audio=null}
+}
+function openPage(m='read'){stop();$('modal').close();review=null;flipped=false;mode=m;draw()}
+function count(){
+ db.seen=db.seen.filter(s=>s.day===after(0))
+ const k=book().id+'.'+pageNo()
+ if(!db.seen.find(s=>s.key===k))db.seen.push({key:k,day:after(0)})
+ save()
+}
+async function call(endpoint,p){
+ const sound=p instanceof Blob
+ const res=await fetch('/api/'+endpoint,{method:'POST',headers:{'Content-Type':sound?p.type:'application/json','X-Jirah':'1'},body:sound?p:JSON.stringify(p),signal:AbortSignal.timeout(41000)})
+ const r=await res.json()
+ if(!res.ok)throw new Error(r.error||'Could not load that request.')
+ return r
+}
+async function createRound(next){
+ const nextStep=next?step+1:0
+ let r
+ if(live){
+  const id=turnId
+  toast('Preparing a claim from this page…');busy=true
+  try{r=await call('round',{lines:lines(),hi:hi(),turn:nextStep,previous:next?round.claim:''})}finally{if(id===turnId)busy=false}
+  if(turnId!==id)return
+  if(!r.spans?.length||r.spans.some(s=>!lines()[s.row]?.includes(s.quote)))throw Error('Missing source. Please try another passage.')
+  toast('')
+ }else if(page().qs){
+  const q=page().qs[nextStep],k=hi()?6:3
+  r={claim:q[k],v:q[0],why:q[k+1],front:q[k+2],back:q[k+1],spans:[...new Set([q[1],q[2]])].map(row=>({row,quote:lines()[row]}))}
+ }else r=quoteRound(lines(),nextStep)
+ count();round=r;step=nextStep;essay=feedback=choice='';forgot=false;openPage('quiz')
+}
+function addCard(){
+ const id=key()+':'+round.front
+ const existing=db.cards.find(c=>c.id===id)
+ if(existing){existing.due=after(0);existing.box=0}
+ else db.cards.unshift({id,title:book().title,num:pageNo()+1,lines:[...lines()],spans:round.spans,front:round.front,back:round.back,due:after(0),box:0})
+ save()
+}
+async function judge(){
+ if(!choice||recording)return
+ essay=$('reason').value.trim();forgot=$('guess').checked
+ if(forgot||choice!==round.v)addCard()
+ openPage('result')
+ if(live&&essay){
+ const id=turnId
+ try{const r=await call('feedback',{lines:lines(),hi:hi(),reason:essay,claim:round.claim});if(id===turnId){feedback=r.message;draw(false)}}catch{if(id===turnId)toast('Coaching unavailable. Your evidence is still here.')}
+ }
+}
+async function mic(){
+ if(recording){recording.stop();return}
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Use a supported browser or type instead.')
+ const id=turnId
+ const stream=await navigator.mediaDevices.getUserMedia({audio:true})
+ if(id!==turnId){stream.getTracks().forEach(t=>t.stop());return}
+ let m
+ try{m=new MediaRecorder(stream)}catch{stream.getTracks().forEach(t=>t.stop());throw Error('Recording unavailable. Please type instead.')}
+ const chunks=[];recording=m
+ m.ondataavailable=e=>chunks.push(e.data)
+ m.onstop=async()=>{
+   stream.getTracks().forEach(t=>t.stop());recording=null
+   if(turnId!==id)return
+   busy=true;$('mic').textContent='Transcribing…'
+   try{
+    const result=await call('hear',new Blob(chunks,{type:m.mimeType||'audio/webm'}))
+    if(id===turnId){$('reason').value=($('reason').value+' '+result.text).trim().slice(0,700);$('reason').focus();toast('Check the transcript and select a verdict.')}
+   }catch(e){if(id===turnId)toast(e.message)}
+   finally{if(id===turnId){busy=false;$('mic').textContent='Voice answer';$('mic').classList.remove('record')}}
+ }
+ m.start();$('mic').textContent='Stop · 20 s max';$('mic').classList.add('record')
+ setTimeout(()=>{if(recording===m&&m.state==='recording')m.stop()},20000)
+}
+async function voice(text){
+ if(audio&&!audio.paused){audio.pause();audio=null;toast('Playback stopped');return}
+ const id=turnId;toast('Preparing audio…');busy=true
+ try{
+ const res=await call('speak',{hi:hi(),text:text.slice(0,650)})
+ if(id!==turnId)return
+ audio=new Audio('data:audio/mpeg;base64,'+res.audio);await audio.play();toast('Bulbul · Tap again to stop')
+ }finally{if(turnId===id)busy=false}
+}
+function settings(){
+ showModal('Reading mode','<p><b>Practice</b> works on this device. The two stories have prepared claims. Imported text uses word checks.</p><p><b>Live</b> uses Sarvam 105B for new claims and coaching, Saaras for speech input, and Bulbul for spoken questions.</p>'+
+ (ready?'<div class="note">Live mode sends the current page and your optional reasoning to Sarvam. Recording sends up to 20 seconds of voice. API credits may be used. Only share material you have permission to process.</div>':'<div class="note">This copy has no connected key. For live mode run the local server with your own Sarvam key. The public reader never asks for a key.</div>')+
+ '<div class="row">'+btn('offline','Use practice','outline')+(ready?btn('online','Allow live requests','primary'):'<a class="btn primary" target="_blank" rel="noreferrer" href="https://github.com/mohitgaurRGNUL/jirah-sarvam#live-mode">Setup guide ↗</a>')+'</div>')
+}
+function shelf(){
+ showModal('Bookshelf',books().map((b,i)=>'<div class="row">'+btn('book:'+i,'<span><b>'+esc(b.title)+'</b><br><small>'+esc(b.by)+' · Page '+((db.bookmarks[b.id]||0)+1)+' of '+b.pages.length+'</small></span>'+icon('arrow'),'option')+(i>1?btn('remove:'+(i-2),'Delete text','minor danger'):'')+'</div>').join('')+'<div class="spacer"></div>'+btn('import',icon('plus')+' Add your own text','primary'))
+}
+function importText(){
+ showModal('Add a reading','<label class="label" for="title">Title</label><input id="title" maxlength="70" placeholder="Untitled reading"><label class="label" for="text">Paste a passage, or load a .txt file</label><textarea id="text" rows="7" maxlength="30000" placeholder="Use your own text or an excerpt you may share."></textarea><input id="file" type="file" accept=".txt,text/plain"><small>Up to 30,000 characters per reading. Stored in this browser. Delete from Bookshelf at any time.</small><p class="extra" id="error"></p>'+btn('add','Read this passage '+icon('arrow'),'primary'))
+ $('file').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>125000){$('error').textContent='Choose a smaller text file.';return}const raw=await file.text();if(raw.length>30000){$('error').textContent='Use a shorter passage.';return}$('text').value=raw;$('title').value=file.name.replace(/\.txt$/i,'').slice(0,70);$('error').textContent=''}
+}
+function action(a){
+ const [op,num]=a.split(':'),i=+num,c=db.cards[i]
+ if(busy&&!['read','deck','close'].includes(op)){toast('One moment. A request is in progress.');return}
+ if(recording&&!['mic','read','deck'].includes(op)){toast('Stop recording before continuing.');return}
+ switch(op){
+ case 'close':$('modal').close();break
+ case 'read':case 'deck':openPage(op);break
+ case 'about':showModal('Cross-examine the narrator','<p>Read to the end of a page, then close it. Decide if the narrator’s claim is supported, contradicted or left open. You can disagree with the verdict.</p><p>Every miss or guess creates a recall card. Check the sources, edit cards and review on a 1, 3, 7 and 14 day schedule. Next page and completed reading actions count toward today’s goal.</p><p>Only the current page enters each challenge. The selected passage may support multiple interpretations. A matching quote alone cannot prove an answer.</p><p>Jirah saves reading progress and cards in this browser. Remove individual cards or imported readings to clear them. Live mode uses your local server.</p>'+btn('settings','Reading mode','outline'));break
+ case 'settings':settings();break
+ case 'offline':case 'online':live=op==='online'&&ready;openPage();break
+ case 'lang':db.hi=!db.hi;save();openPage();break
+ case 'goal':showModal('Daily reading goal','<p>How many pages would you like to finish each day?</p><div class="row">'+[1,2,3,5,8].map(x=>btn('setgoal:'+x,x+'',x===db.goal?'primary':'outline')).join('')+'</div>');break
+ case 'setgoal':db.goal=i;save();$('modal').close();draw(false);break
+ case 'shelf':shelf();break
+ case 'book':db.id=books()[i].id;save();openPage();break
+ case 'import':importText();break
+ case 'add':{
+  const raw=$('text').value.trim()
+  if(raw.length<20||raw.length>30000){$('error').textContent='Enter 20 to 30,000 characters.';return}
+  const pages=splitText(raw)
+  if(!pages.length||!pages.some(p=>p.lines.some(l=>l.length>4))){$('error').textContent='Choose a passage with complete sentences.';return}
+  db.id='u'+Date.now();db.custom.push({id:db.id,title:$('title').value.trim()||'Untitled reading',by:'My reading',source:'Saved on this device',pages});save();openPage();break}
+ case 'remove':showModal('Delete this reading?','<p>Its saved cards and bookmark will also be removed from this device.</p>'+btn('removeok:'+i,'Delete reading and cards','primary'));break
+ case 'removeok':{const id=db.custom[i].id;db.custom.splice(i,1);db.cards=db.cards.filter(x=>!x.id.startsWith(id+'.'));delete db.bookmarks[id];db.seen=db.seen.filter(x=>!x.key.startsWith(id+'.'));if(db.id===id)db.id='eid';save();openPage();break}
+ case 'next':case 'prev':if(op==='next')count();db.bookmarks[book().id]=Math.max(0,Math.min(pageNo()+(op==='next'?1:-1),book().pages.length-1));save();openPage();break
+ case 'start':case 'another':return createRound(op==='another')
+ case 'finish':if(pageNo()+1<book().pages.length)return action('next');openPage('deck');break
+ case 'pick':choice=num;document.querySelectorAll('.decisions button').forEach(b=>{const chosen=b.dataset.do===a;b.classList.toggle('chosen',chosen);b.setAttribute('aria-pressed',String(chosen))});$('judge').disabled=false;break
+ case 'verdict':return judge()
+ case 'mic':return mic()
+ case 'listen':return voice(lines().join(' '))
+ case 'speak':return voice(round.claim)
+ case 'correct':return voice(round.why)
+ case 'save':addCard();draw(false);toast('Card saved');break
+ case 'source':case 'proof':showModal('Read in context',fullText(c));break
+ case 'appeal':showModal('Review the evidence',fullText()+'<p>If the explanation overstates the text, you can withdraw this card and skip the claim.</p>'+btn('withdraw','Discard verdict and card','outline'));break
+ case 'withdraw':db.cards=db.cards.filter(x=>x.id!==key()+':'+round.front);save();openPage();toast('Verdict discarded');break
+ case 'flip':flipped=review!==i||!flipped;review=i;draw(false);break
+ case 'again':case 'knew':c.box=op==='again'?0:Math.min(c.box+1,4);c.due=after([0,1,3,7,14][c.box]);flipped=false;db.cards.push(...db.cards.splice(i,1));save();draw(false);toast(c.box?'Next review · '+c.due:'Due again today');break
+ case 'edit':showModal('Edit recall card','<label for="front" class="label">Question</label><textarea id="front" maxlength="600">'+esc(c.front)+'</textarea><label for="back" class="label">Answer</label><textarea id="back" maxlength="1000">'+esc(c.back)+'</textarea>'+btn('change:'+i,'Save changes','primary'));break
+ case 'change':c.front=$('front').value.trim()||c.front;c.back=$('back').value.trim()||c.back;save();$('modal').close();draw(false);break
+ case 'delete':showModal('Remove this card?',btn('erase:'+i,'Remove card','primary'));break
+ case 'erase':db.cards.splice(i,1);save();openPage('deck');break
+ case 'export':{
+  const data=csv([['Book','Page','Question','Answer','Source','Due'],...db.cards.map(x=>[x.title,x.num,x.front,x.back,x.spans.map(q=>q.quote).join(' / '),x.due])])
+  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));link.download='Jirah-cards.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);break}
+ }
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-do]');if(!b)return
+ try{await action(b.dataset.do)}catch(err){toast(err.name==='NotAllowedError'?'Microphone unavailable. Type your answer.':err.message||'Please try again.')}
+})
+window.addEventListener('pagehide',stop)
+draw()
+if(['localhost','127.0.0.1'].includes(location.hostname))fetch('/api/status').then(r=>r.json()).then(r=>{ready=r.ready===true;if(ready)toast('Sarvam is configured. Select Practice mode to opt in.')}).catch(()=>{})
+</script></body></html>
