@@ -1,0 +1,44 @@
+# Release checks
+
+Run `node --test test.mjs` from the repository root with Node.js 22 or later. All 15 tests passed in the release workspace. The harness uses simulated provider responses and local loopback only.
+
+## Additional browser checks
+
+A local, offscreen Chromium-based renderer ran these 32 checks against the compiled HTML. The harness used an isolated browser profile, a real EPUB of the demo novel, a two-section DOCX fixture and simulated speech and device-model responses. The list records observed UI checks. The separate rendering harness is not a runtime dependency and is not included.
+
+- Passed — complete
+- Passed — navigation
+- Passed — pin
+- Passed — end
+- Passed — card from mistake
+- Passed — quote
+- Passed — dispute
+- Passed — guesses and score
+- Passed — retry
+- Passed — review
+- Passed — undo
+- Passed — highlight
+- Passed — notes
+- Passed — selection to card
+- Passed — ask
+- Passed — find
+- Passed — theme
+- Passed — paste
+- Passed — restore
+- Passed — bad backup
+- Passed — delete book
+- Passed — speech starts
+- Passed — pause
+- Passed — skip
+- Passed — continuous narration
+- Passed — docx
+- Passed — epub
+- Passed — db saved
+- Passed — study set boundaries
+- Passed — study set added
+- Passed — no hidden service
+- Passed — simulated on-device response
+
+The compiled reader was also inspected at desktop and phone viewport sizes. A separate PDF.js extraction check returned the expected text for both pages of a synthetic two-page PDF. That check used Node, outside the browser.
+
+Audio hardware, mobile background playback, the live Sarvam service, a real device language model and external HTTPS deployment still need environment-specific validation.
